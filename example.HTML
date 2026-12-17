@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>16 Secret Gifts | Welcome 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050214;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, #b9a7ff, transparent),
+    radial-gradient(2px 2px at 40% 80%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, #65dfff, transparent);
+    background-size: 180px 180px;
+    animation: stars 12s linear infinite;
+    z-index: 0;
+}
+
+@keyframes stars {
+    to { transform: translateY(-180px); }
+}
+
+/* HUGE GALAXY INTRO */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #24104b, #080416, #02010a);
+    transition: opacity 1s;
+}
+
+.galaxy {
+    width: 330px;
+    height: 330px;
+    position: relative;
+    border-radius: 50%;
+
+    background:
+    radial-gradient(circle,
+    white 1%,
+    #e9baff 5%,
+    #a855f7 13%,
+    #5422ad 28%,
+    #25105e 50%,
+    transparent 72%);
+
+    box-shadow:
+    0 0 50px #a855f7,
+    0 0 100px #7c3aed,
+    0 0 180px #4c1d95;
+
+    animation: galaxySpin 5s ease-in-out forwards;
+}
+
+.galaxy::before,
+.galaxy::after {
+    content: "";
+    position: absolute;
+    width: 145%;
+    height: 48%;
+    top: 26%;
+    left: -22%;
+
+    border: 5px solid #d8b4fe;
+    border-radius: 50%;
+
+    box-shadow:
+    0 0 25px #c084fc,
+    inset 0 0 25px #a855f7;
+}
+
+.galaxy::after {
+    transform: rotate(60deg);
+    border-color: #67e8f9;
+}
+
+@keyframes galaxySpin {
+    0% {
+        transform: rotate(0deg) scale(.1);
+    }
+
+    100% {
+        transform: rotate(1800deg) scale(1);
+    }
+}
+
+.introText {
+    text-align: center;
+    margin-top: 65px;
+    animation: glow 1.5s infinite alternate;
+}
+
+.introText h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.introText p {
+    color: #d8b4fe;
+    letter-spacing: 2px;
+}
+
+.year {
+    font-size: 55px;
+    color: #e9d5ff;
+    margin-top: 15px;
+    text-shadow: 0 0 25px #a855f7;
+}
+
+@keyframes glow {
+    to {
+        text-shadow: 0 0 30px #c084fc;
+    }
+}
+
+/* MAIN WEBSITE */
+
+#main {
+    display: none;
+    position: relative;
+    z-index: 2;
+    padding: 45px 20px;
+    text-align: center;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heading {
+    font-size: 36px;
+    color: #e9d5ff;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #c4b5fd;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.newYear {
+    font-size: 23px;
+    color: #67e8f9;
+    margin-bottom: 35px;
+    text-shadow: 0 0 15px #67e8f9;
+}
+
+/* GIFT GRID */
+
+.giftGrid {
+    max-width: 800px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.gift {
+    height: 145px;
+
+    background: linear-gradient(145deg, #54228b, #17102f);
+
+    border: 1px solid #c084fc;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 18px #7438a8;
+
+    transition: .3s;
+}
+
+.gift:hover:not(.locked) {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 0 35px #c084fc;
+}
+
+.gift span {
+    font-size: 45px;
+}
+
+.gift p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.locked {
+    opacity: .35;
+    filter: grayscale(1);
+    cursor: not-allowed;
+}
+
+.opened {
+    background: linear-gradient(145deg, #064e3b, #052e25);
+    border-color: #34d399;
+    opacity: .8;
+}
+
+/* POPUP */
+
+#popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+
+    background: rgba(0,0,0,.88);
+
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.messageBox {
+    max-width: 450px;
+    width: 100%;
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    background: linear-gradient(145deg, #38145f, #100b2b);
+
+    border: 1px solid #d8b4fe;
+    border-radius: 25px;
+
+    box-shadow: 0 0 50px #9333ea;
+
+    animation: popup .5s ease;
+}
+
+@keyframes popup {
+    from {
+        transform: scale(.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.heart {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.messageBox h2 {
+    color: #e9d5ff;
+    margin-bottom: 20px;
+}
+
+.messageBox p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.finalText {
+    color: #67e8f9;
+    margin-top: 25px;
+    font-size: 18px;
+}
+
+.closeBtn {
+    margin-top: 30px;
+    padding: 13px 35px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+
+    .galaxy {
+        width: 230px;
+        height: 230px;
+    }
+
+    .introText h1 {
+        font-size: 24px;
+    }
+
+    .giftGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .gift {
+        height: 120px;
+    }
+
+    .heading {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- GALAXY INTRO -->
+
+<section id="intro">
+
+    <div class="galaxy"></div>
+
+    <div class="introText">
+
+        <h1>✨ A NEW BEGINNING ✨</h1>
+
+        <p>YOUR SPECIAL NEW YEAR SURPRISE</p>
+
+        <div class="year">2027</div>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN PAGE -->
+
+<section id="main">
+
+    <h1 class="heading">
+        🎁 16 Secret Gifts
+    </h1>
+
+    <div class="newYear">
+        ✨ WELCOME 2027 ✨
+    </div>
+
+    <p class="subtitle">
+        A new year. A new beginning. A new you.
+        <br>
+        Choose ONE gift. Your choice is final. ❤️
+        <br>
+        Every gift holds a special message for your heart.
+    </p>
+
+    <div class="giftGrid" id="giftGrid"></div>
+
+</section>
+
+
+<!-- MESSAGE POPUP -->
+
+<div id="popup">
+
+    <div class="messageBox">
+
+        <div class="heart">❤️‍🩹</div>
+
+        <h2>Your Special Gift</h2>
+
+        <p id="message"></p>
+
+        <div class="finalText">
+            ✨ Happy New Year 2027 ✨
+        </div>
+
+        <button class="closeBtn" onclick="closeGift()">
+            Close My Gift 💜
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* 16 DIFFERENT MESSAGES */
+
+const messages = [
+
+"It's okay. Start again. What happened has happened. Let it go. ❤️",
+
+"You deserve happiness, not endless overthinking. 🌸",
+
+"Your past does not define your future. Keep moving forward. ✨",
+
+"Sometimes letting go is the bravest thing you can do. 💜",
+
+"Don't lose yourself trying to keep someone else. 🌈",
+
+"One day, everything that hurts today will make sense. 🦋",
+
+"You are allowed to smile again. Don't feel guilty about it. 🌻",
+
+"Not every goodbye is a loss. Some are new beginnings. 💫",
+
+"Stop blaming yourself for things you couldn't control. ❤️",
+
+"Take your time. Healing is not a competition. 🌙",
+
+"You cannot change yesterday, but you can create a beautiful tomorrow. 🌷",
+
+"Never beg for the love and respect you deserve. ⭐",
+
+"Forgive yourself. You did the best you could with what you knew. 🕊️",
+
+"Your story isn't over. The best chapters may still be ahead. 💖",
+
+"It's okay to miss someone and still choose to move on. 🌺",
+
+"Close the old chapter. A new adventure is waiting for you. 🚀"
+
+];
+
+
+/* CREATE 16 GIFTS */
+
+const grid = document.getElementById("giftGrid");
+
+let selectedGift = localStorage.getItem("gift2027");
+
+
+function createGifts() {
+
+    grid.innerHTML = "";
+
+    messages.forEach((msg, index) => {
+
+        const gift = document.createElement("div");
+
+        gift.className = "gift";
+
+        gift.id = "gift" + index;
+
+        if (selectedGift !== null) {
+
+            gift.classList.add("locked");
+
+            if (Number(selectedGift) === index) {
+                gift.classList.add("opened");
+                gift.innerHTML = `
+                    <span>💝</span>
+                    <p>Already Opened</p>
+                `;
+            } else {
+                gift.innerHTML = `
+                    <span>🔒</span>
+                    <p>Locked Gift</p>
+                `;
+            }
+
+        } else {
+
+            gift.innerHTML = `
+                <span>🎁</span>
+                <p>Gift ${index + 1}</p>
+            `;
+
+            gift.addEventListener("click", () => {
+                openGift(index);
+            });
+
+        }
+
+        grid.appendChild(gift);
+
+    });
+
+}
+
+
+/* OPEN ONLY ONE GIFT */
+
+function openGift(index) {
+
+    if (localStorage.getItem("gift2027") !== null) {
+        return;
+    }
+
+    selectedGift = index;
+
+    localStorage.setItem("gift2027", index);
+
+    document.getElementById("message").innerText =
+        messages[index];
+
+    document.getElementById("popup").style.display = "flex";
+
+    createGifts();
+
+}
+
+
+/* CLOSE POPUP */
+
+function closeGift() {
+
+    document.getElementById("popup").style.display = "none";
+
+}
+
+
+/* START GALAXY */
+
+window.addEventListener("load", () => {
+
+    createGifts();
+
+    setTimeout(() => {
+
+        const intro = document.getElementById("intro");
+
+        intro.style.opacity = "0";
+
+        setTimeout(() => {
+
+            intro.style.display = "none";
+
+            document.getElementById("main").style.display = "block";
+
+        }, 1000);
+
+    }, 5000);
+
+});
+
+
+</script>
+
+</body>
+</html>
